@@ -1,7 +1,6 @@
 package co.Proyecto_Backendll.application.service.Impl;
 
 import co.Proyecto_Backendll.application.service.StudentService;
-import co.Proyecto_Backendll.domain.Course;
 import co.Proyecto_Backendll.domain.Student;
 import co.Proyecto_Backendll.domain.repository.StudentRepository;
 import org.springframework.stereotype.Service;
@@ -9,14 +8,18 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
-
 @Service
-public  class StudentServiceImpl implements StudentService {
+public class StudentServiceImpl implements StudentService {
 
     private final StudentRepository studentRepository;
 
     public StudentServiceImpl(StudentRepository studentRepository) {
         this.studentRepository = studentRepository;
+    }
+
+    @Override
+    public List<Student> findAll() {
+        return studentRepository.findAll();
     }
 
     @Override
@@ -35,8 +38,8 @@ public  class StudentServiceImpl implements StudentService {
     }
 
     @Override
-    public Course create(Course course) {
-        return null;
+    public Optional<Student> findById(Long id) {
+        return studentRepository.findById(id);
     }
 
     @Override
@@ -48,33 +51,18 @@ public  class StudentServiceImpl implements StudentService {
     }
 
     @Override
-    public Optional<Course> findById(Long id) {
-        return Optional.empty();
-    }
-
-    @Override
-    public Optional<Course> update(Course course) {
-        return Optional.empty();
-    }
-
-    @Override
     public void deleteById(Long id) {
         studentRepository.deleteById(id);
     }
 
     @Override
     public boolean existsById(Long id) {
-        return false;
+        return studentRepository.existsById(id);
     }
 
     @Override
     public boolean existsByEmail(String email) {
         return studentRepository.existsByEmail(email);
-    }
-
-    @Override
-    public List<Course> findAll() {
-        return List.of();
     }
 
     @Override

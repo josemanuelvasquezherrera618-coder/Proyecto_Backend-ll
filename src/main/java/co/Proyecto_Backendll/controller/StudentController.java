@@ -14,6 +14,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/students")
+@CrossOrigin(origins = "http://localhost:5173")
 public class StudentController {
 
     private final StudentService studentService;
@@ -34,7 +35,7 @@ public class StudentController {
     @GetMapping("/{id}")
     public ResponseEntity<StudentResponseDto> getById(@PathVariable Long id) {
         Student student = studentService.findById(id)
-                .orElseThrow(); // Si no existe, lanza la excepción y el GlobalExceptionHandler la atrapa
+                .orElseThrow();
         return ResponseEntity.ok(StudentResponseDto.from(student));
     }
 

@@ -5,7 +5,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-public class Course extends Student {
+@Table(name = "courses")
+public class Course { // <- Quitamos el "extends Student" aquí
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
